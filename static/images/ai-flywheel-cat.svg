@@ -1,64 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
   <defs>
-    <style>
-      .bg { fill: #faf8f5; }
-      .card { fill: #ffffff; stroke: #e5e0d8; stroke-width: 1.5; rx: 12; }
-      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 700; fill: #2c2a29; }
-      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #6e6a66; }
-      .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #8c5a3c; }
-      .accent { stroke: #d97757; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .muted-line { stroke: #b8b2a8; stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
-      .flywheel { stroke: #3b82f6; stroke-width: 2.5; fill: none; stroke-linecap: round; }
-      .cat-fill { fill: #2c2a29; }
-    </style>
-    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97757"/>
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
-    </marker>
+    <!-- Warm editorial paper background -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#F4EFE6"/>
+    </linearGradient>
+
+    <!-- Soft ambient glow for the flywheel -->
+    <radialGradient id="flywheel-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#3D405B" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FDFBF7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glowing wand tip -->
+    <radialGradient id="wand-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2CC8F" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#E07A5F" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle drop shadow for cat -->
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2B2D42" flood-opacity="0.08"/>
+    </filter>
   </defs>
 
-  <rect width="800" height="420" class="bg"/>
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-grad)"/>
 
-  <!-- Left Card: 问题定义 vs 伪指导 -->
-  <rect x="32" y="36" width="340" height="160" class="card"/>
-  <text x="54" y="68" class="tag">01 / 定义问题，而非预设方案</text>
-  <text x="54" y="100" class="sub">✗ 伪指导：帮我加 CPU 多线程并发</text>
-  <text x="54" y="126" class="title">✓ 真问题：目标 60fps，硬件受限</text>
-  <text x="54" y="152" class="sub">把“怎么解”的自由度还给 AI</text>
-  <text x="54" y="174" class="sub">（GPU 管线 / 驱动层 / 算法降维）</text>
+  <!-- Subtle architectural horizon line -->
+  <line x1="80" y1="365" x2="720" y2="365" stroke="#E2DCD0" stroke-width="1.5" stroke-linecap="round"/>
 
-  <!-- Right Card: 数据飞轮 -->
-  <rect x="428" y="36" width="340" height="160" class="card"/>
-  <text x="450" y="68" class="tag">02 / 数字与物理 AI 的数据飞轮</text>
-  <circle cx="510" cy="132" r="34" class="flywheel" stroke-dasharray="150 60" marker-end="url(#arrow-blue)"/>
-  <text x="495" y="137" class="title" style="font-size:13px; fill:#3b82f6;">飞轮</text>
-  <text x="566" y="114" class="sub">代码与架构不断清晰</text>
-  <text x="566" y="138" class="sub">物理 AI 补齐现场体感</text>
-  <text x="566" y="162" class="sub">试错成本趋近于零</text>
+  <!-- Ambient Glow behind Flywheel -->
+  <circle cx="480" cy="175" r="170" fill="url(#flywheel-glow)"/>
 
-  <!-- Arrow connecting 01 to 02 -->
-  <path d="M 372 116 L 420 116" class="accent" marker-end="url(#arrow-orange)"/>
+  <!-- The AI Data Flywheel (Abstract Orbital Rings) -->
+  <g transform="translate(480, 175)">
+    <!-- Outer faint orbit -->
+    <circle cx="0" cy="0" r="125" fill="none" stroke="#D8D0C5" stroke-width="1" stroke-dasharray="4 8"/>
+    
+    <!-- Main sweeping flywheel arcs -->
+    <path d="M -95 -40 A 103 103 0 0 1 85 -58" fill="none" stroke="#3D405B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 98 30 A 103 103 0 0 1 -65 80" fill="none" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Inner fast-spinning ring -->
+    <path d="M -50 -45 A 68 68 0 1 1 -55 40" fill="none" stroke="#81B29A" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 40"/>
+    
+    <!-- Core node -->
+    <circle cx="0" cy="0" r="16" fill="#3D405B"/>
+    <circle cx="0" cy="0" r="6" fill="#F2CC8F"/>
 
-  <!-- Bottom Card: 人类与小猫的隐喻 -->
-  <rect x="32" y="224" width="736" height="160" class="card"/>
-  <text x="54" y="258" class="tag">03 / 审美与偏好的数据回归</text>
-  <text x="54" y="294" class="title">“AI 看人类，就像人类看小猫”</text>
-  <text x="54" y="324" class="sub">不需要听懂猫语，只要知道一百万只小猫喜欢什么的数据回归。</text>
-  <text x="54" y="350" class="sub">当工具自己做实验、跑飞轮，我们能做的就是管住伪需求，接住它递来的逗猫棒。</text>
+    <!-- Data nodes orbiting -->
+    <circle cx="85" cy="-58" r="4.5" fill="#3D405B"/>
+    <circle cx="-65" cy="80" r="5.5" fill="#E07A5F"/>
+    <circle cx="-95" cy="-40" r="3.5" fill="#81B29A"/>
+  </g>
 
-  <!-- Minimalist Cat + Wand Illustration -->
-  <g transform="translate(630, 265)">
-    <!-- Wand -->
-    <path d="M 85 15 Q 55 5 35 35" class="accent"/>
-    <circle cx="33" cy="38" r="5" fill="#d97757"/>
-    <!-- Cat silhouette -->
-    <path d="M 10 95 C 10 70, 25 60, 40 60 C 55 60, 65 72, 65 95 Z" class="cat-fill"/>
-    <circle cx="38" cy="52" r="14" class="cat-fill"/>
-    <polygon points="26,44 24,28 36,39" class="cat-fill"/>
-    <polygon points="50,44 52,28 40,39" class="cat-fill"/>
-    <!-- Tail -->
-    <path d="M 65 90 Q 88 85 82 65" stroke="#2c2a29" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- The "Wand" extending from the Flywheel toward the Cat -->
+  <path d="M 415 255 Q 340 275 305 235" fill="none" stroke="#3D405B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+  <circle cx="305" cy="235" r="28" fill="url(#wand-glow)"/>
+  <circle cx="305" cy="235" r="6" fill="#E07A5F"/>
+  <circle cx="305" cy="235" r="2.5" fill="#FDFBF7"/>
+
+  <!-- Minimalist Stylized Cat sitting on the horizon, looking up at the wand -->
+  <g transform="translate(215, 240)" filter="url(#soft-shadow)">
+    <!-- Tail curling gracefully -->
+    <path d="M 58 118 C 95 118, 108 92, 95 76 C 86 65, 76 74, 82 84" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round"/>
+    
+    <!-- Body -->
+    <path d="M 18 125 C 14 88, 26 62, 44 62 C 62 62, 72 88, 66 125 Z" fill="#2B2D42"/>
+    
+    <!-- Head tilted slightly up toward the wand -->
+    <g transform="translate(45, 45) rotate(12)">
+      <!-- Left Ear -->
+      <path d="M -16 -8 L -20 -28 L -4 -16 Z" fill="#2B2D42" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Right Ear -->
+      <path d="M 16 -8 L 20 -28 L 4 -16 Z" fill="#2B2D42" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Head circle -->
+      <ellipse cx="0" cy="0" rx="20" ry="17" fill="#2B2D42"/>
+      <!-- Curious Eyes looking up-right -->
+      <circle cx="5" cy="-3" r="2.6" fill="#F2CC8F"/>
+      <circle cx="14" cy="-2" r="2.3" fill="#F2CC8F"/>
+    </g>
   </g>
 </svg>
