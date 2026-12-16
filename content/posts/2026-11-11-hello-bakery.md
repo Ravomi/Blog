@@ -2,6 +2,7 @@
 title: "开张小记：为什么还需要一个慢下来的个人角落"
 date: 2026-11-11T14:00:00+08:00
 slug: "hello-bakery"
+draft: true
 category: "thought"
 description: "在信息飞速刷新的时代，搭一间属于自己的小面包房，把真正值得留存的思考与日常慢慢烤出来。"
 motto: "慢火烘焙，日日是好日"
