@@ -15,4 +15,4 @@ tags: ["ai", "engineering", "thinking"]
 
 当工具开始自己做实验、自己跑飞轮，我们最后能做的，大概就是管住自己别乱给伪需求，然后接住它递过来的逗猫棒。
 
-![AI数据飞轮与小猫的隐喻](/images/ai-flywheel-cat.svg)
+![Waya 抱着蝙蝠玩偶，身边的小猫望着数据飞轮](/images/waya-cat.webp)

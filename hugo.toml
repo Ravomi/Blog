@@ -36,7 +36,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   author = "Waya"
   description = "Waya's Bakery — 新鲜出炉的代码、周刊与日常碎碎念。"
-  avatar = "/images/avatar.svg"
+  avatar = "/images/waya.webp"
   github = "https://github.com/Ravomi"
   x = "https://x.com/Les_pauvres"
   since = "2022"

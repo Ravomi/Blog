@@ -1,7 +1,10 @@
 {{ define "body_id" }}post-index{{ end }}
 
 {{ define "main" }}
-<h1 class="visually-hidden">{{ .Site.Title }}</h1>
+<section class="night-room">
+  <img src="{{ "images/waya-bedroom.webp" | relURL }}" width="1500" height="500" fetchpriority="high" alt="Waya 裹着被子，抱着小蝙蝠坐在床头灯旁">
+  <div><h1>{{ .Site.Title }}</h1><p>还没睡呀？来看看今晚烤了什么。</p></div>
+</section>
 
 {{- $pages := where .Site.RegularPages "Section" "in" (slice "posts" "weekly") -}}
 {{- $paginator := .Paginate ($pages.ByDate.Reverse) -}}
