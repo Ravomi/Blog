@@ -12,10 +12,10 @@
         {{- $catKey := .Params.category -}}
         {{- if $catKey -}}
           {{- $catName := $catKey -}}
-          {{- range .Site.Params.postCategories -}}
+          {{- range .Site.Params.noteCategories -}}
             {{- if eq .key $catKey -}}{{- $catName = .name -}}{{- end -}}
           {{- end -}}
-          <a href="{{ printf "posts/#%s" $catKey | relURL }}">{{ $catName }}</a>
+          <a href="{{ printf "notes/?c=%s" $catKey | relURL }}">{{ $catName }}</a>
         {{- end -}}
       </div>
       {{ .Content }}
@@ -32,7 +32,7 @@
 {{- if or .PrevInSection .NextInSection -}}
 <div class="read-more">
   <div class="read-more-header">
-    <a href="{{ "posts/" | relURL }}" class="read-more-btn">阅读更多</a>
+    <a href="{{ "notes/" | relURL }}" class="read-more-btn">阅读更多</a>
   </div>
   <div class="read-more-content">
     {{- with .NextInSection -}}

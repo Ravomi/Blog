@@ -6,18 +6,18 @@
   <div><h1>{{ .Site.Title }}</h1><p>还没睡呀？来看看今晚烤了什么。</p></div>
 </section>
 
-{{- $pages := where .Site.RegularPages "Section" "in" (slice "posts" "weekly") -}}
+{{- $pages := where .Site.RegularPages "Section" "in" (slice "posts" "notes") -}}
 {{- $paginator := .Paginate ($pages.ByDate.Reverse) -}}
-{{- range $paginator.Pages -}}
-  <a href="{{ .RelPermalink }}" rel="bookmark" title="{{ .Title }}" class="header-href">
+{{- range $page := $paginator.Pages -}}
+  {{- $title := .Title | default (.Plain | htmlUnescape | truncate 36 | plainify) -}}
+  <a href="{{ .RelPermalink }}" rel="bookmark" title="{{ $title }}" class="header-href">
     <article class="hentry">
       <h2 class="entry-title">
-        {{- if eq .Section "weekly" -}}第 {{ .Params.issue | default 1 }} 期 - {{ end -}}
-        {{- .Title -}}
+        {{- $title -}}
       </h2>
       <div class="entry-content">
         <span>【{{ .Date.Format "2006-01-02" }}】</span>
-        {{- with .Description -}}{{ . }}{{- else -}}{{ .Summary | plainify | truncate 130 }}{{- end -}}
+        {{- if .Title -}}{{ .Description | default (.Summary | plainify | truncate 130) }}{{- else -}}{{ range $.Site.Params.noteCategories }}{{ if eq .key $page.Params.category }}{{ .name }}{{ end }}{{ end }}{{- end -}}
       </div>
     </article>
   </a>

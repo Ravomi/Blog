@@ -2,7 +2,7 @@
 
 {{ define "main" }}
 <div class="archive">
-  <h1 class="archive-page-title">Weekly</h1>
+  <h1 class="archive-page-title">周报</h1>
   {{- $issues := (where .Site.RegularPages "Section" "weekly").ByDate.Reverse -}}
   <div class="weekly-cards">
     {{- range $issues -}}
@@ -16,6 +16,8 @@
           {{- with .Description -}}{{ . }}{{- else -}}{{ .Summary | plainify | truncate 110 }}{{- end -}}
         </p>
       </a>
+    {{- else -}}
+      <p>还没有发布周报。</p>
     {{- end -}}
   </div>
 </div>

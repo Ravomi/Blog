@@ -2,12 +2,8 @@
 {{- range .Site.RegularPages.ByDate.Reverse -}}
   {{- $catKey := .Params.category | default "" -}}
   {{- $catName := $catKey -}}
-  {{- if eq .Section "notes" -}}
+  {{- if in (slice "notes" "posts") .Section -}}
     {{- range $.Site.Params.noteCategories -}}
-      {{- if eq .key $catKey -}}{{- $catName = .name -}}{{- end -}}
-    {{- end -}}
-  {{- else if eq .Section "posts" -}}
-    {{- range $.Site.Params.postCategories -}}
       {{- if eq .key $catKey -}}{{- $catName = .name -}}{{- end -}}
     {{- end -}}
   {{- else if eq .Section "weekly" -}}

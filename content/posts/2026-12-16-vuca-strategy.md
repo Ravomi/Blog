@@ -2,7 +2,7 @@
 title: "VUCA 时代的战略与个人思考"
 date: 2026-12-16T17:37:00+08:00
 slug: "vuca-strategy"
-category: "thought"
+category: "think"
 description: "当一年后的业务都难以预测，个人和团队该如何取舍？从华润、华为到字节，看看规划周期如何变化，以及哪些优势更经得起时间考验。"
 ---
 

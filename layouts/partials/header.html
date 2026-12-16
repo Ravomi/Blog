@@ -5,16 +5,12 @@
       <a href="{{ "" | relURL }}" class="title"><img src="{{ "images/waya.webp" | relURL }}" alt="" width="36" height="36"><span>{{ .Site.Title }}</span></a>
     </li>
 
-    <li class="header-item-left {{ if eq .Section "posts" }}active{{ end }}">
-      <a href="{{ "posts/" | relURL }}">Blog</a>
-    </li>
-
-    <li class="header-item-left {{ if eq .Section "notes" }}active{{ end }}">
-      <a href="{{ "notes/" | relURL }}">Notes</a>
+    <li class="header-item-left {{ if in (slice "posts" "notes") .Section }}active{{ end }}">
+      <a href="{{ "notes/" | relURL }}">推文</a>
     </li>
 
     <li class="header-item-left {{ if eq .Section "weekly" }}active{{ end }}">
-      <a href="{{ "weekly/" | relURL }}">Weekly</a>
+      <a href="{{ "weekly/" | relURL }}">周报</a>
     </li>
 
     <li class="header-item-left header-item-about {{ if strings.HasSuffix $rel "/about/" }}active{{ end }}">

@@ -209,7 +209,7 @@
       }
 
       resultsEl.innerHTML = matches.slice(0, 20).map(function (item) {
-        var badge = item.section === 'notes' ? 'Note' : (item.section === 'weekly' ? 'Weekly' : (item.section === 'posts' ? 'Blog' : 'Page'));
+        var badge = ['notes', 'posts'].includes(item.section) ? '推文' : (item.section === 'weekly' ? '周报' : '页面');
         return '<a class="search-result-item" href="' + escapeHtml(item.url) + '">' +
           '<div class="search-result-title"><span class="search-badge">' + badge + '</span><span>' + escapeHtml(item.title) + '</span></div>' +
           '<div class="search-result-snippet">' + escapeHtml(item.content || '') + '</div>' +

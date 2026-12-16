@@ -10,7 +10,7 @@
 {{- $isLong := gt (len (split $plain "")) 180 -}}
 {{- $types := slice -}}
 {{- if $isLong -}}{{- $types = $types | append "l" -}}{{- end -}}
-{{- if gt (len $images) 0 -}}{{- $types = $types | append "p" -}}{{- end -}}
+{{- if or (gt (len $images) 0) (in $page.Content "<img ") -}}{{- $types = $types | append "p" -}}{{- end -}}
 {{- if $page.Params.article -}}{{- $types = $types | append "a" -}}{{- end -}}
 {{- $likes := $page.Params.likes | default 0 -}}
 {{- $slug := $page.File.ContentBaseName -}}
@@ -25,7 +25,7 @@
   data-type="{{ delimit $types "," }}"
   data-date="{{ $page.Date.Unix }}"
   data-likes="{{ $likes }}"
-  data-search="{{ lower ($plain) }} {{ range $page.Params.tags }}#{{ lower . }} {{ end }}"
+  data-search="{{ lower $page.Title }} {{ lower ($plain) }} {{ range $page.Params.tags }}#{{ lower . }} {{ end }}"
 >
   <div class="note-meta">
     <img class="note-avatar no-zoom" src="{{ strings.TrimPrefix "/" $page.Site.Params.avatar | relURL }}" width="20" height="20" alt="">
@@ -39,7 +39,14 @@
   </div>
 
   <div class="note-body">
-    {{- if and (not $single) $page.Params.fold -}}
+    {{- if eq $page.Section "posts" -}}
+      <a class="note-article" href="{{ $page.RelPermalink }}">
+        <span class="note-article-body">
+          <strong>{{ $page.Title }}</strong>
+          <span class="note-article-text">{{ $page.Description | default ($page.Summary | plainify | truncate 130) }}</span>
+        </span>
+      </a>
+    {{- else if and (not $single) $page.Params.fold -}}
       {{- $parts := split $page.Content "<!--more-->" -}}
       {{- if gt (len $parts) 1 -}}
         <div class="note-lead">
