@@ -16,4 +16,4 @@ tags: ["ai", "engineering", "thinking"]
 
 当工具开始自己做实验、自己跑飞轮，我们最后能做的，大概就是管住自己别乱给伪需求，然后接住它递过来的逗猫棒。
 
-![Waya 抱着蝙蝠玩偶，身边的小猫望着数据飞轮](/images/waya-cat.webp)
+![Waya 伸手接住发光的逗猫棒，面前的小黑猫身旁环绕着金色数据飞轮](/images/waya-cat.webp)
