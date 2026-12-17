@@ -1,6 +1,7 @@
 ---
 date: 2026-11-05T16:40:00+08:00
 slug: "taste-in-ai-era"
+draft: true
 category: "ai"
 likes: 18
 tags: ["ai", "product"]

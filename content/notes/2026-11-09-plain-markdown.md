@@ -1,6 +1,7 @@
 ---
 date: 2026-11-09T21:15:00+08:00
 slug: "plain-markdown-workflow"
+draft: true
 category: "tools"
 likes: 9
 fold: true

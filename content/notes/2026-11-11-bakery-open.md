@@ -1,6 +1,7 @@
 ---
 date: 2026-11-11T14:30:00+08:00
 slug: "bakery-open"
+draft: true
 category: "life"
 likes: 12
 tags: ["bakery", "blog"]
