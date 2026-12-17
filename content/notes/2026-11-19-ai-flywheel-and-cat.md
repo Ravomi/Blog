@@ -1,4 +1,5 @@
 ---
+title: "批判性思维和底层原理？"
 date: 2026-11-19T14:56:00+08:00
 slug: "ai-flywheel-and-cat"
 category: "ai"
